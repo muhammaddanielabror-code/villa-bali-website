@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Bali - Luxury Bali Villa Rentals</title>
+    <meta name="description" content="Temukan villa mewah private di Bali dengan pemandangan spektakuler. Booking sekarang untuk pengalaman tak terlupakan.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-text">Loading Villa Bali...</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🌴</span>
+                <span class="logo-text">Villa Bali</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#villas" class="nav-link">Villas</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div id="hero-canvas"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">Welcome to Paradise</span>
+            <h1 class="hero-title">Discover Luxury<br>Villas in Bali</h1>
+            <p class="hero-description">
+                Nikmati kemewahan dan ketenangan di villa-villa private terbaik Bali.
+                Pemandangan spektakuler, fasilitas lengkap, dan layanan premium menanti Anda.
+            </p>
+            <div class="hero-actions">
+                <a href="#villas" class="btn btn-primary">Explore Villas</a>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+            <div class="hero-scroll">
+                <span>Scroll to explore</span>
+                <div class="scroll-indicator">
+                    <div class="scroll-dot"></div>
+                </div>
+            </div>
+        </div>
+        <!-- 3D Controls Hint -->
+        <div class="controls-hint">
+            <span>🖱️ Drag to rotate</span>
+            <span>🔍 Scroll to zoom</span>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="15">0</span>
+                    <span class="stat-label">Luxury Villas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="500">0</span>
+                    <span class="stat-label">Happy Guests</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="10">0</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="4.9">0</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Villas Section -->
+    <section id="villas" class="villas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Collection</span>
+                <h2 class="section-title">Luxury Villas</h2>
+                <p class="section-description">
+                    Pilihan villa eksklusif dengan lokasi strategis di seluruh Bali
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All Villas</button>
+                <button class="filter-btn" data-filter="ubud">Ubud</button>
+                <button class="filter-btn" data-filter="canggu">Canggu</button>
+                <button class="filter-btn" data-filter="seminyak">Seminyak</button>
+                <button class="filter-btn" data-filter="ulsa">Uluwatu</button>
+            </div>
+
+            <!-- Villas Grid -->
+            <div class="villas-grid" id="villas-grid">
+                <!-- Villa 1 -->
+                <article class="villa-card" data-area="ubud" data-villa="serenity">
+                    <div class="villa-image">
+                        <div class="villa-3d-preview" data-villa="serenity"></div>
+                        <span class="villa-badge">Popular</span>
+                    </div>
+                    <div class="villa-content">
+                        <div class="villa-location">
+                            <span>📍</span> Ubud, Bali
+                        </div>
+                        <h3 class="villa-name">Villa Serenity</h3>
+                        <p class="villa-description">
+                            Villa eksklusif dengan pemandangan sawah terasering dan hutan hujan tropis.
+                            Pool private infinity dengan pemandangan spektakuler.
+                        </p>
+                        <div class="villa-features">
+                            <span class="feature">🛏️ 3 Bedroom</span>
+                            <span class="feature">🏊 Private Pool</span>
+                            <span class="feature">👨‍🍳 Chef Available</span>
+                        </div>
+                        <div class="villa-footer">
+                            <div class="villa-price">
+                                <span class="price-label">From</span>
+                                <span class="price-value">Rp 2.500.000</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <button class="btn btn-small" onclick="openVillaModal('serenity')">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Villa 2 -->
+                <article class="villa-card" data-area="canggu" data-villa="harmony">
+                    <div class="villa-image">
+                        <div class="villa-3d-preview" data-villa="harmony"></div>
+                        <span class="villa-badge">Ocean View</span>
+                    </div>
+                    <div class="villa-content">
+                        <div class="villa-location">
+                            <span>📍</span> Canggu, Bali
+                        </div>
+                        <h3 class="villa-name">Villa Harmony</h3>
+                        <p class="villa-description">
+                            Villa modern dengan desain kontemporer dan pemandangan laut Samudra Hindia.
+                            Dekat dengan pantai dan café hits Canggu.
+                        </p>
+                        <div class="villa-features">
+                            <span class="feature">🛏️ 4 Bedroom</span>
+                            <span class="feature">🌊 Ocean View</span>
+                            <span class="feature">🏋️ Gym</span>
+                        </div>
+                        <div class="villa-footer">
+                            <div class="villa-price">
+                                <span class="price-label">From</span>
+                                <span class="price-value">Rp 4.500.000</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <button class="btn btn-small" onclick="openVillaModal('harmony')">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Villa 3 -->
+                <article class="villa-card" data-area="ulsa" data-villa="tranquility">
+                    <div class="villa-image">
+                        <div class="villa-3d-preview" data-villa="tranquility"></div>
+                        <span class="villa-badge">Best Value</span>
+                    </div>
+                    <div class="villa-content">
+                        <div class="villa-location">
+                            <span>📍</span> Uluwatu, Bali
+                        </div>
+                        <h3 class="villa-name">Villa Tranquility</h3>
+                        <p class="villa-description">
+                            Villa cozy dengan pemandangan sawah dan sunset spektakuler.
+                            Perfect untuk pasangan atau keluarga kecil.
+                        </p>
+                        <div class="villa-features">
+                            <span class="feature">🛏️ 2 Bedroom</span>
+                            <span class="feature">🌅 Sunset View</span>
+                            <span class="feature">🛶 Rice Field</span>
+                        </div>
+                        <div class="villa-footer">
+                            <div class="villa-price">
+                                <span class="price-label">From</span>
+                                <span class="price-value">Rp 1.800.000</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <button class="btn btn-small" onclick="openVillaModal('tranquility')">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Villa 4 -->
+                <article class="villa-card" data-area="seminyak" data-villa="elegance">
+                    <div class="villa-image">
+                        <div class="villa-3d-preview" data-villa="elegance"></div>
+                    </div>
+                    <div class="villa-content">
+                        <div class="villa-location">
+                            <span>📍</span> Seminyak, Bali
+                        </div>
+                        <h3 class="villa-name">Villa Elegance</h3>
+                        <p class="villa-description">
+                            Villa premium di jantung Seminyak dengan akses mudah ke beach club,
+                            restoran, dan nightlife. Desain minimalis modern.
+                        </p>
+                        <div class="villa-features">
+                            <span class="feature">🛏️ 5 Bedroom</span>
+                            <span class="feature">🏙️ City View</span>
+                            <span class="feature">🎬 Cinema Room</span>
+                        </div>
+                        <div class="villa-footer">
+                            <div class="villa-price">
+                                <span class="price-label">From</span>
+                                <span class="price-value">Rp 6.500.000</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <button class="btn btn-small" onclick="openVillaModal('elegance')">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Villa 5 -->
+                <article class="villa-card" data-area="ubud" data-villa="bliss">
+                    <div class="villa-image">
+                        <div class="villa-3d-preview" data-villa="bliss"></div>
+                        <span class="villa-badge">New</span>
+                    </div>
+                    <div class="villa-content">
+                        <div class="villa-location">
+                            <span>📍</span> Ubud, Bali
+                        </div>
+                        <h3 class="villa-name">Villa Bliss</h3>
+                        <p class="villa-description">
+                            Villa eksotis terintegrasi dengan alam. Dikelilingi hutan dan sungai kecil.
+                            Perfect untuk yoga retreat dan wellness escape.
+                        </p>
+                        <div class="villa-features">
+                            <span class="feature">🛏️ 4 Bedroom</span>
+                            <span class="feature">🧘 Yoga Deck</span>
+                            <span class="feature">💆 Spa Room</span>
+                        </div>
+                        <div class="villa-footer">
+                            <div class="villa-price">
+                                <span class="price-label">From</span>
+                                <span class="price-value">Rp 3.800.000</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <button class="btn btn-small" onclick="openVillaModal('bliss')">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Villa 6 -->
+                <article class="villa-card" data-area="canggu" data-villa="zen">
+                    <div class="villa-image">
+                        <div class="villa-3d-preview" data-villa="zen"></div>
+                    </div>
+                    <div class="villa-content">
+                        <div class="villa-location">
+                            <span>📍</span> Canggu, Bali
+                        </div>
+                        <h3 class="villa-name">Villa Zen</h3>
+                        <p class="villa-description">
+                            Villa minimalis dengan arsitektur Jepang-Bali fusion.
+                            Taman zen dengan koi pond dan ruang meditasi private.
+                        </p>
+                        <div class="villa-features">
+                            <span class="feature">🛏️ 3 Bedroom</span>
+                            <span class="feature">🎋 Zen Garden</span>
+                            <span class="feature">🧘 Meditation</span>
+                        </div>
+                        <div class="villa-footer">
+                            <div class="villa-price">
+                                <span class="price-label">From</span>
+                                <span class="price-value">Rp 3.200.000</span>
+                                <span class="price-period">/night</span>
+                            </div>
+                            <button class="btn btn-small" onclick="openVillaModal('zen')">View Details</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Why Choose Us</span>
+                <h2 class="section-title">The Villa Bali Experience</h2>
+            </div>
+
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="experience-icon">🏰</div>
+                    <h3>Premium Locations</h3>
+                    <p>Villa di lokasi strategis: Ubud untuk ketenangan, Canggu untuk vibes, Seminyak untuk hiburan.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">🛎️</div>
+                    <h3>24/7 Concierge</h3>
+                    <p>Tim concierge kami siap membantu kapan saja - dari booking restoran hingga arrange tur.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">🍽️</div>
+                    <h3>Private Chef</h3>
+                    <p>Nikmati masakan lokal dan internasional dari private chef kami (tersedia upon request).</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">🚗</div>
+                    <h3>Airport Transfer</h3>
+                    <p>Gratis airport transfer untuk kenyamanan tamu. Mobil private dengan driver berpengalaman.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">💆</div>
+                    <h3>Spa & Wellness</h3>
+                    <p>In-house spa service dengan tradisional Balinese massage dan wellness treatments.</p>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-icon">🤵</div>
+                    <h3>Event Ready</h3>
+                    <p>Cocok untuk intimate wedding, birthday celebration, atau corporate retreat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-subtitle">Get In Touch</span>
+                    <h2 class="section-title">Book Your Dream Villa</h2>
+                    <p class="contact-description">
+                        Hubungi kami untuk informasi lebih lanjut atau langsung booking villa pilihan Anda.
+                        Tim kami siap membantu 24/7.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <strong>Office</strong>
+                                <p>Jl. Raya Ubud No. 88, Ubud, Bali 80571</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <strong>Phone</strong>
+                                <p>+62 851 4340 5661</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p>hello@villabali.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">💬</span>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p>+62 851 4340 5661</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+                        <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form id="contact-form" class="contact-form">
+                        <h3>Send Inquiry</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone / WhatsApp</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+62 851 4340 5661">
+                            </div>
+                            <div class="form-group">
+                                <label for="guests">Number of Guests</label>
+                                <select id="guests" name="guests">
+                                    <option value="">Select...</option>
+                                    <option value="1-2">1-2 Guests</option>
+                                    <option value="3-4">3-4 Guests</option>
+                                    <option value="5-6">5-6 Guests</option>
+                                    <option value="7+">7+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="villa-select">Villa Interest</label>
+                            <select id="villa-select" name="villa">
+                                <option value="">Select a villa (optional)</option>
+                                <option value="serenity">Villa Serenity - Ubud</option>
+                                <option value="harmony">Villa Harmony - Canggu</option>
+                                <option value="tranquility">Villa Tranquility - Uluwatu</option>
+                                <option value="elegance">Villa Elegance - Seminyak</option>
+                                <option value="bliss">Villa Bliss - Ubud</option>
+                                <option value="zen">Villa Zen - Canggu</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkin">Check-in Date</label>
+                                <input type="date" id="checkin" name="checkin">
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout">Check-out Date</label>
+                                <input type="date" id="checkout" name="checkout">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message / Special Requests</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your ideal stay..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Send Inquiry
+                        </button>
+
+                        <p class="form-note">
+                            Atau hubungi langsung via WhatsApp:
+                            <a href="https://wa.me/6285143405661" target="_blank" class="whatsapp-link">
+                                +62 851 4340 5661
+                            </a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">🌴</span>
+                        <span class="logo-text">Villa Bali</span>
+                    </a>
+                    <p>Luxury villa rentals in Bali. Experience paradise with comfort and style.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#villas">Our Villas</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Villas</h4>
+                    <ul>
+                        <li><a href="#villas">Ubud</a></li>
+                        <li><a href="#villas">Canggu</a></li>
+                        <li><a href="#villas">Seminyak</a></li>
+                        <li><a href="#villas">Uluwatu</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 +62 851 4340 5661</li>
+                        <li>✉️ hello@villabali.com</li>
+                        <li>📍 Ubud, Bali</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Villa Bali. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Villa Modal -->
+    <div id="villa-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeVillaModal()">&times;</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6285143405661" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        💬
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/villa-data.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/villa-model.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
